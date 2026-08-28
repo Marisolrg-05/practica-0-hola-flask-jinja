@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Hola Flask</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>Hola Flask + Jinja</h1>
+
+        <p>
+            Esta es mi primera aplicación Web utilizando
+            Python y Flask.
+        </p>
+
+
+        <form action="/saludar" method="POST">
+
+            <!-- NOMBRE -->
+
+            <label for="nombre">
+                Dame tu nombre:
+            </label>
+
+            <input type="text"
+                   id="nombre"
+                   name="nombre"
+                   placeholder="Escribe tu nombre"
+                   required>
+
+
+            <!-- CATEGORÍA -->
+
+            <label for="categoria">
+                Elige una categoría de pasatiempo:
+            </label>
+
+            <select id="categoria"
+                    name="categoria"
+                    required>
+
+                <option value="">
+                    Selecciona una categoría
+                </option>
+
+                <option value="Deportivos">
+                    Deportivos
+                </option>
+
+                <option value="Culturales">
+                    Culturales
+                </option>
+
+                <option value="Esparcimiento">
+                    Esparcimiento
+                </option>
+
+                <option value="Sociales">
+                    Sociales
+                </option>
+
+            </select>
+
+
+            <!-- RADIO -->
+
+            <label>
+                ¿Qué tipo de actividad prefieres?
+            </label>
+
+            <div class="opciones">
+
+    <label>
+        <input type="radio"
+               name="tipo"
+               value="Deportivo"
+               required>
+        Deportivo
+    </label>
+
+    <label>
+        <input type="radio"
+               name="tipo"
+               value="Cultural">
+        Cultural
+    </label>
+
+    <label>
+        <input type="radio"
+               name="tipo"
+               value="Esparcimiento">
+        Esparcimiento
+    </label>
+
+    <label>
+        <input type="radio"
+               name="tipo"
+               value="Social">
+        Social
+    </label>
+
+</div>
+
+            <!-- CHECKBOX -->
+
+            <label>
+                ¿Qué pasatiempos te gustan?
+            </label>
+
+            <div class="opciones">
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Fútbol">
+        Fútbol
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Béisbol">
+        Béisbol
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Ciclismo">
+        Ciclismo
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Lectura">
+        Lectura
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Música">
+        Música
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Pintura">
+        Pintura
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Cine">
+        Cine
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Videojuegos">
+        Videojuegos
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Viajar">
+        Viajar
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Reuniones">
+        Reuniones
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Fiestas">
+        Fiestas
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Convivir">
+        Convivir
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Caminar">
+        Caminar
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Teatro">
+        Teatro
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Series">
+        Series
+    </label>
+
+    <label>
+        <input type="checkbox" name="pasatiempos" value="Redes sociales">
+        Redes sociales
+    </label>
+
+</div>
+
+
+            <!-- TEXTAREA -->
+
+            <label for="descripcion">
+                Describe algo sobre lo que te gusta hacer:
+            </label>
+
+            <textarea id="descripcion"
+                      name="descripcion"
+                      rows="5"
+                      placeholder="Escribe aquí..."></textarea>
+
+
+            <!-- BOTÓN -->
+
+            <button type="submit">
+                Saludar
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
