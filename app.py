@@ -1,45 +1,86 @@
 from flask import Flask, render_template, request
+import sqlite3
+import os
 
-# Crear la aplicación Flask
 app = Flask(__name__)
 
+# Ruta absoluta de la base de datos
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+RUTA_BD = os.path.join(BASE_DIR, "database", "practica.db")
 
-# Ruta principal
+
+def crear_base_datos():
+    os.makedirs(os.path.join(BASE_DIR, "database"), exist_ok=True)
+
+    conexion = sqlite3.connect(RUTA_BD)
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS alumnos (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nombre TEXT NOT NULL,
+        pasatiempos TEXT,
+        me_gusta TEXT
+    )
+    """)
+
+    conexion.commit()
+    conexion.close()
+
+
 @app.route("/")
 def inicio():
     return render_template("index.html")
 
 
-# Ruta que recibe los datos enviados por el formulario
 @app.route("/saludar", methods=["POST"])
-def saludar():
+def f_saludar():
 
-    # Recuperar el nombre
     nombre = request.form["nombre"]
-
-    # Recuperar la categoría
-    categoria = request.form.get("categoria")
-
-    # Recuperar el tipo de actividad
-    tipo = request.form.get("tipo")
-
-    # Recuperar los pasatiempos seleccionados
     pasatiempos = request.form.getlist("pasatiempos")
+    me_gusta = request.form["me_gusta"]
 
-    # Recuperar la descripción
-    descripcion = request.form.get("descripcion")
+    pasatiempos_texto = ", ".join(pasatiempos)
 
-    # Enviar los datos hacia saludar.html
+    conexion = sqlite3.connect(RUTA_BD)
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+    INSERT INTO alumnos
+    (nombre, pasatiempos, me_gusta)
+    VALUES (?, ?, ?)
+    """, (nombre, pasatiempos_texto, me_gusta))
+
+    conexion.commit()
+    conexion.close()
+
     return render_template(
         "saludar.html",
         nombre=nombre,
-        categoria=categoria,
-        tipo=tipo,
         pasatiempos=pasatiempos,
-        descripcion=descripcion
+        me_gusta=me_gusta
     )
 
 
-# Iniciar el servidor de desarrollo
+@app.route("/alumnos")
+def listar_alumnos():
+
+    conexion = sqlite3.connect(RUTA_BD)
+    cursor = conexion.cursor()
+
+    cursor.execute("SELECT * FROM alumnos ORDER BY id")
+    alumnos = cursor.fetchall()
+
+    conexion.close()
+
+    return render_template(
+        "listar_alumnos.html",
+        alumnos=alumnos
+    )
+
+
+crear_base_datos()
+
+
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    app.run(debug=True)

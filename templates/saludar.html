@@ -1,97 +1,43 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Saludar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro realizado</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static',
-          filename='css/estilos.css') }}">
-
+          href="{{ url_for('static', filename='css/estilos.css') }}">
 </head>
 
 <body>
 
-    <div class="contenedor">
+<div class="contenedor">
 
-        <h1>
-            ¡Hola {{ nombre }}!
-        </h1>
+    <h1>¡Hola {{ nombre }}!</h1>
 
+    <p>Tu información fue registrada.</p>
 
-        <p>
-            Bienvenido a tu primera aplicación
-            Web con Flask y Jinja.
-        </p>
+    <h3>Pasatiempos</h3>
 
+    <ul>
+        {% for pasatiempo in pasatiempos %}
+        <li>{{ pasatiempo }}</li>
+        {% endfor %}
+    </ul>
 
-        <h2>
-            Tus respuestas
-        </h2>
+    <h3>Me gusta</h3>
 
+    <p>{{ me_gusta }}</p>
 
-        <p>
-            <strong>Categoría:</strong>
-            {{ categoria }}
-        </p>
+    <p>
+        <a href="/">Registrar otro alumno</a>
+    </p>
 
+    <p>
+        <a href="/alumnos">Ver alumnos registrados</a>
+    </p>
 
-        <p>
-            <strong>Tipo de actividad:</strong>
-            {{ tipo }}
-        </p>
-
-
-        <p>
-            <strong>Pasatiempos:</strong>
-        </p>
-
-
-        {% if pasatiempos %}
-
-            <ul>
-
-                {% for pasatiempo in pasatiempos %}
-
-                    <li>
-                        {{ pasatiempo }}
-                    </li>
-
-                {% endfor %}
-
-            </ul>
-
-        {% else %}
-
-            <p>
-                No seleccionaste ningún pasatiempo.
-            </p>
-
-        {% endif %}
-
-
-        <p>
-            <strong>Descripción:</strong>
-        </p>
-
-
-        <p>
-            {{ descripcion }}
-        </p>
-
-
-        <a href="/">
-            Regresar
-        </a>
-
-    </div>
+</div>
 
 </body>
-
 </html>
