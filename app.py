@@ -35,7 +35,6 @@ def inicio():
 
 @app.route("/saludar", methods=["POST"])
 def f_saludar():
-
     nombre = request.form["nombre"]
     pasatiempos = request.form.getlist("pasatiempos")
     me_gusta = request.form["me_gusta"]
@@ -64,7 +63,6 @@ def f_saludar():
 
 @app.route("/alumnos")
 def listar_alumnos():
-
     conexion = sqlite3.connect(RUTA_BD)
     cursor = conexion.cursor()
 
@@ -83,4 +81,5 @@ crear_base_datos()
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
